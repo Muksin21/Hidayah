@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidayah Service HP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#061525;
+color:white;
+overflow-x:hidden;
+}
+
+:root{
+--primary:#00e5ff;
+--secondary:#0b2440;
+--card:#10253f;
+--text:#d7e7ff;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+background:rgba(6,21,37,.95);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(0,229,255,.15);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:var(--primary);
+}
+
+.btn-alamat{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 18px;
+    background:#00d4ff;
+    color:#000;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:600;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.btn-layanan:hover{
+    background:#00b8e0;
+    transform:translateY(-2px);
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+background:
+linear-gradient(rgba(6,21,37,.85),rgba(6,21,37,.85)),
+url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+max-width:700px;
+}
+
+.hero h1{
+font-size:60px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+color:var(--primary);
+}
+
+.hero p{
+font-size:18px;
+color:var(--text);
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:var(--primary);
+color:#000;
+font-weight:700;
+border-radius:50px;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(0,229,255,.4);
+}
+
+.section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:15px;
+}
+
+.section-sub{
+text-align:center;
+color:#a7c5e3;
+margin-bottom:60px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(0,229,255,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 30px rgba(0,229,255,.15);
+}
+
+.card i{
+font-size:45px;
+color:var(--primary);
+margin-bottom:20px;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.stat-box{
+background:var(--card);
+padding:35px;
+border-radius:20px;
+}
+
+.stat-box h2{
+font-size:45px;
+color:var(--primary);
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.testi{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+}
+
+.stars{
+color:gold;
+margin-bottom:15px;
+}
+
+.faq{
+max-width:900px;
+margin:auto;
+}
+
+details{
+background:var(--card);
+margin-bottom:15px;
+padding:20px;
+border-radius:15px;
+cursor:pointer;
+}
+
+details summary{
+font-weight:600;
+}
+
+.map{
+border-radius:20px;
+overflow:hidden;
+border:1px solid rgba(0,229,255,.2);
+}
+
+footer{
+background:#03101d;
+padding:40px 0;
+text-align:center;
+margin-top:50px;
+}
+
+footer p{
+color:#9eb7d1;
+}
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:white;
+text-decoration:none;
+z-index:999;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.nav-links{
+display:none;
+}
+
+.section-title{
+font-size:32px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container navbar">
+<div class="logo-area">
+    <h1>Hidayah Service HP</h1>
+
+    <a href="#alamat" class="btn-alamat">
+        Alamat kami
+    </a>
+</div>
+
+<div class="nav-links">
+<button>
+<a href="#home">Beranda</a>
+<a href="#layanan">Layanan</a>
+<a href="#testimoni">Testimoni</a>
+<a href="#faq">FAQ</a>
+<a href="#kontak">Kontak</a>
+</div>
+</div>
+</header>
+</button>
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content" data-aos="fade-right">
+<h1>Service HP Cepat, Bergaransi & <span>Profesional</span></h1>
+
+<p>
+Melayani perbaikan smartphone, laptop dan perangkat elektronik dengan teknisi berpengalaman serta harga yang terjangkau.
+</p>
+
+<a href="https://wa.me/6285890088445" class="btn">
+<i class="fab fa-whatsapp"></i> Chat WhatsApp
+</a>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="layanan">
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">Layanan Kami</h2>
+<p class="section-sub" data-aos="fade-up">Solusi lengkap untuk perangkat Anda</p>
+
+<div class="services">
+
+<div class="card" data-aos="zoom-in">
+<i class="fas fa-mobile-screen"></i>
+<h3>Ganti LCD</h3>
+<p>Penggantian LCD pecah, blank atau touch error.</p>
+</div>
+
+<div class="card" data-aos="zoom-in">
+<i class="fas fa-battery-full"></i>
+<h3>Ganti Baterai</h3>
+<p>Baterai tanam maupun removable dengan kualitas terbaik.</p>
+</div>
+
+<div class="card" data-aos="zoom-in">
+<i class="fas fa-microchip"></i>
+<h3>Flash Software</h3>
+<p>Bootloop, lupa pola, hang logo dan upgrade sistem.</p>
+</div>
+
+<div class="card" data-aos="zoom-in">
+<i class="fas fa-lock-open"></i>
+<h3>Unlock Akun</h3>
+<p>FRP Google, Mi Account dan berbagai kendala akun.</p>
+</div>
+
+<div class="card" data-aos="zoom-in">
+<i class="fas fa-screwdriver-wrench"></i>
+<h3>Mati Total</h3>
+<p>Perbaikan kerusakan hardware maupun software berat.</p>
+</div>
+
+<div class="card" data-aos="zoom-in">
+<i class="fas fa-laptop"></i>
+<h3>Service Laptop</h3>
+<p>Instal ulang, upgrade SSD, RAM dan perbaikan laptop.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">Pencapaian Kami</h2>
+
+<div class="stats">
+
+<div class="stat-box" data-aos="fade-up">
+<h2>5000+</h2>
+<p>Pelanggan</p>
+</div>
+
+<div class="stat-box" data-aos="fade-up">
+<h2>8+</h2>
+<p>Tahun Pengalaman</p>
+</div>
+
+<div class="stat-box" data-aos="fade-up">
+<h2>98%</h2>
+<p>Kepuasan</p>
+</div>
+
+<div class="stat-box" data-aos="fade-up">
+<h2>24 Jam</h2>
+<p>Support</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="testimoni">
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">Testimoni Pelanggan</h2>
+
+<div class="testimonials">
+
+<div class="testi" data-aos="fade-up">
+<div class="stars">
+★★★★★
+</div>
+<p>
+LCD HP saya pecah dan selesai hanya dalam beberapa jam. Hasilnya sangat rapi.
+</p>
+<br>
+<strong>Andi</strong>
+</div>
+
+<div class="testi" data-aos="fade-up">
+<div class="stars">
+★★★★★
+</div>
+<p>
+Laptop mati total berhasil diperbaiki. Pelayanan cepat dan ramah.
+</p>
+<br>
+<strong>Rina</strong>
+</div>
+
+<div class="testi" data-aos="fade-up">
+<div class="stars">
+★★★★★
+</div>
+<p>
+Harga terjangkau dan pengerjaan profesional. Sangat direkomendasikan.
+</p>
+<br>
+<strong>Dedi</strong>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">FAQ</h2>
+
+<div class="faq">
+
+<details data-aos="fade-up">
+<summary>Apakah ada garansi service?</summary>
+<p>Ya, setiap service mendapatkan garansi sesuai jenis perbaikan.</p>
+</details>
+
+<details data-aos="fade-up">
+<summary>Berapa lama proses service?</summary>
+<p>Mulai dari 30 menit hingga beberapa hari tergantung kerusakan.</p>
+</details>
+
+<details data-aos="fade-up">
+<summary>Apakah bisa service laptop?</summary>
+<p>Bisa, termasuk instal ulang, upgrade dan perbaikan hardware.</p>
+</details>
+
+</div>
+
+</div>
+</section>
+
+<section id="alamat">
+<section class="section" id="kontak">
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Lokasi Kami</h2>
+
+<div class="map" data-aos="zoom-in">
+<iframe
+src="https://maps.google.com/maps?q=Warung+Bah+Ali+Ciampel+Karawang&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="450"
+style="border:0;border-radius:20px;"
+allowfullscreen
+loading="lazy">
+</iframe>
+</div>
+
+</div>
+</section>
+</section>
+<footer>
+<div class="container">
+<h2 style="color:#00e5ff;margin-bottom:10px;">Hidayah Service HP</h2>
+<p>
+Service HP, Laptop dan Elektronik Bergaransi.
+</p>
+<br>
+<p>
+© 2026 Hidayah Service HP. All Rights Reserved.
+</p>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/6285890088445">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+duration:1000,
+once:true
+});
+</script>
+
+</body>
+</html>
